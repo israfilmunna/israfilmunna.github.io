@@ -1,1 +1,44 @@
-(()=>{const header=document.querySelector('header');const nav=[...document.querySelectorAll('.nav-list a[href^="#"]')];if(!header||!nav.length)return;const entries=nav.map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,el])=>el);let pending=0;const update=()=>{pending=0;const edge=header.getBoundingClientRect().bottom+32;let current=entries[0]?.[0];for(const [a,el] of entries){if(el.getBoundingClientRect().top<=edge)current=a;}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)current=entries.at(-1)?.[0];for(const [a] of entries){if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};const queue=()=>{if(!pending)pending=requestAnimationFrame(update);};const size=()=>{document.documentElement.style.setProperty('--one-nav-offset',Math.ceil(header.getBoundingClientRect().height+16)+'px');queue();};addEventListener('scroll',queue,{passive:true});addEventListener('resize',size,{passive:true});addEventListener('hashchange',queue);if('ResizeObserver'in window)new ResizeObserver(size).observe(header);size();})();
+(() => {
+  const header = document.querySelector('header');
+  const links = [...document.querySelectorAll('.nav-list a[href^="#"]')];
+  if (!header || !links.length) return;
+  const targets = links.map(link => [link, document.getElementById(link.hash.slice(1))])
+    .filter(([, section]) => section);
+  if (!targets.length) return;
+
+  let anchors = [], headerHeight = 0, bottom = 0, active = null;
+  let frame = 0, needsLayout = true;
+  const sync = () => {
+    frame = 0;
+    const y = window.scrollY;
+    if (needsLayout) {
+      needsLayout = false;
+      headerHeight = header.getBoundingClientRect().height;
+      anchors = targets.map(([link, section]) => [link, y + section.getBoundingClientRect().top]);
+      bottom = document.documentElement.scrollHeight - window.innerHeight;
+      const offset = Math.ceil(headerHeight + 16) + 'px';
+      const style = document.documentElement.style;
+      if (style.getPropertyValue('--one-nav-offset') !== offset) style.setProperty('--one-nav-offset', offset);
+    }
+    const edge = y + headerHeight + 32;
+    let next = anchors[0][0];
+    for (const [link, top] of anchors) if (top <= edge) next = link;
+    if (bottom > 0 && y >= bottom - 3) next = anchors.at(-1)[0];
+    if (next === active) return;
+    if (active) active.removeAttribute('aria-current');
+    else for (const link of links) link.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'location');
+    active = next;
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+  const measure = () => { needsLayout = true; schedule(); };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', measure, { passive: true });
+  addEventListener('hashchange', schedule);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    for (const [, section] of targets) observer.observe(section);
+  }
+  measure();
+})();
