@@ -34,7 +34,6 @@ h3 { line-height: 1.35; }
 .home { padding-block: clamp(2rem, 5.8vw, 5rem) clamp(2.7rem, 6vw, 5rem); }
 .home-grid { display: grid; grid-template-columns: minmax(14rem, .9fr) minmax(0, 1.9fr); grid-template-areas: "profile intro" "work work"; align-items: center; gap: clamp(2.3rem, 6vw, 4.5rem) clamp(1.8rem, 7vw, 6rem); }
 .home-intro { grid-area: intro; min-width: 0; }
-.welcome-label { color: var(--muted); font: italic 1.06rem/1.4 var(--serif); margin-bottom: .8rem; }
 .hero-role { margin-bottom: 1.05rem; }
 .lead { max-width: 31ch; font-size: clamp(1.12rem, 2.3vw, 1.48rem); font-weight: 630; line-height: 1.43; margin-bottom: .72rem; }
 .intro-note { max-width: 52ch; color: var(--muted); }
@@ -126,4 +125,74 @@ footer { border-top: 1px solid var(--rule); background: #fff; color: var(--muted
     transition: transform 130ms cubic-bezier(.2,.7,.3,1), background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
   }
   .button:active, .chip:active { transform: scale(.98); }
+}
+
+/* Editorial layout, using the existing system fonts and portrait. */
+:root { --surface: #f7f7f7; --accent: #242424; }
+.nav-wrap { min-height: 4.4rem; }
+.mark { border-radius: .55rem; color: #fff; background: var(--accent); border-color: var(--accent); }
+.nav-list a { border: 0; border-radius: .55rem; }
+.nav-list a:hover, .nav-list a[aria-current] { background: #ededed; }
+.home { padding-block: clamp(1.3rem, 4vw, 3.4rem) clamp(2.8rem, 6vw, 5rem); }
+.home-grid {
+  grid-template-columns: minmax(14rem, min(30%,21rem)) minmax(0,1fr);
+  gap: clamp(2rem,5vw,3.8rem) clamp(1.15rem,3vw,2.25rem);
+  align-items: stretch;
+}
+.home-intro {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(1.5rem,4vw,3.7rem);
+  border: 1px solid var(--rule); border-radius: 1.4rem; background: #fff;
+}
+.hero-role {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-bottom: 1rem; padding: .32rem .58rem; background: var(--surface); border-radius: .5rem;
+}
+.hero-role::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #555; flex: none; }
+.home-intro h1 { font-size: clamp(3rem,7.2vw,6.1rem); letter-spacing: -.055em; line-height: .99; }
+.lead { margin-top: .4rem; }
+.intro-note { max-width: 48ch; }
+.profile-rail {
+  max-width: 21rem; align-self: stretch; display: flex; flex-direction: column;
+  border-radius: 1.4rem; padding: .55rem; background: #fff;
+}
+.profile-photo img { border-radius: 1rem; aspect-ratio: 5 / 4; }
+.rail-inner { border: 0; padding: .9rem .65rem .3rem; }
+.profile-links a { min-height: 2.1rem; }
+.work { border: 0; padding-top: 0; }
+.work-heading { margin-bottom: 1.15rem; }
+.work-heading .text-link { text-decoration-thickness: 1px; }
+.work-list { gap: 1rem; }
+.work-card {
+  min-width: 0; padding: clamp(1rem,2.4vw,1.55rem); border: 1px solid var(--rule);
+  border-radius: 1rem; background: var(--surface);
+}
+.work-index {
+  display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .85rem;
+  border-radius: .55rem; background: #fff; border: 1px solid var(--rule);
+  color: var(--muted); font: 680 .73rem/1 system-ui,sans-serif; font-variant-numeric: tabular-nums;
+}
+.work-card .tag { font-size: .66rem; line-height: 1.45; }
+.work-card h3 { margin-block: .55rem; font-size: clamp(1.25rem,2vw,1.55rem); }
+.research-block, .detail, .side-note, .pub-controls { border-radius: .9rem; }
+.section-alt, #contact { background: var(--surface); }
+@media (max-width: 760px) {
+  .home-grid { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+  .home-intro { padding: clamp(1.1rem,5vw,2.5rem); border-radius: 1.05rem; }
+  .home-intro h1 { font-size: clamp(2.75rem,9vw,4.7rem); }
+  .profile-rail {
+    display: grid; width: 100%; max-width: none; gap: .8rem;
+    grid-template-columns: clamp(5.4rem,26vw,8rem) minmax(0,1fr); align-items: center;
+    border-radius: 1.05rem;
+  }
+  .profile-photo img { aspect-ratio: 1; border-radius: .75rem; }
+  .rail-inner { padding: .25rem .1rem; }
+  .profile-links a { min-height: 1.85rem; }
+  .work { margin-top: 1.25rem; }
+}
+@media (max-width: 590px) {
+  .nav-wrap { min-height: 0; }
+  .hero-role { font-size: .65rem; letter-spacing: .055em; margin-bottom: .8rem; }
+  .profile-links { column-gap: .18rem; }
+  .profile-links a { font-size: .81rem; }
 }
