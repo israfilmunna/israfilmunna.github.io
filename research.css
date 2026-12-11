@@ -110,3 +110,20 @@ footer { border-top: 1px solid var(--rule); background: #fff; color: var(--muted
   .paper, .about-grid { grid-template-columns: 1fr; }
   .search { width: 100%; }
 }
+
+/* App-like feedback without scroll listeners for touch or wheel gestures. */
+.button, .chip { border-radius: .6rem; }
+.nav-list a { border-radius: .55rem .55rem .25rem .25rem; }
+.nav-list a[aria-current] { background: #edf2f9; }
+.button, .nav-list a, .chip, .profile-links a { -webkit-tap-highlight-color: #17345f24; }
+.button-solid:active, .chip[aria-pressed=true]:active { background: #0e2549; }
+.button-outline:active, .nav-list a:active, .chip:active { background: #e5edf8; }
+@media (prefers-reduced-motion: no-preference) {
+  .button, .nav-list a, .chip, .profile-links a {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .button, .chip {
+    transition: transform 130ms cubic-bezier(.2,.7,.3,1), background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .button:active, .chip:active { transform: scale(.98); }
+}

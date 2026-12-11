@@ -42,3 +42,56 @@
   }
   measure();
 })();
+
+/* Briefly ease nearby pointer navigation; let the browser handle long jumps. */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  const cancel = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  };
+
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'hashchange']) {
+    addEventListener(type, cancel, { passive: true });
+  }
+  reduced.addEventListener?.('change', cancel);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || !event.detail || reduced.matches
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest?.('a[href^="#"]:not(.skip)');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const hash = link.getAttribute('href');
+    const target = hash && document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    const start = scrollY;
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const bottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const end = Math.max(0, Math.min(bottom, start + target.getBoundingClientRect().top - offset));
+    const distance = end - start;
+    if (Math.abs(distance) < 32 || Math.abs(distance) > Math.min(900, innerHeight * 1.15)) return;
+
+    if (location.hash !== hash) {
+      try { history.pushState(history.state, '', hash); }
+      catch { return; }
+    }
+    event.preventDefault();
+    cancel();
+    if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
+    const duration = Math.min(260, 160 + Math.abs(distance) * .12);
+    const began = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.max(0, Math.min(1, (now - began) / duration));
+      const ease = 1 - (1 - progress) ** 3;
+      window.scrollTo({ top: start + distance * ease, behavior: 'instant' });
+      frame = progress < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    frame = requestAnimationFrame(tick);
+  });
+})();
