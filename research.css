@@ -196,3 +196,9 @@ footer { border-top: 1px solid var(--rule); background: #fff; color: var(--muted
   .profile-links { column-gap: .18rem; }
   .profile-links a { font-size: .81rem; }
 }
+
+/* Academic profile: surface publication status without conflating records. */
+.profile-record { display:flex; flex-wrap:wrap; gap:.4rem .75rem; margin-top:1rem; padding:0; list-style:none; }
+.profile-record a { display:inline-flex; align-items:baseline; gap:.38rem; padding:.22rem .62rem; border:1px solid var(--rule); border-radius:.55rem; font-size:.82rem; text-decoration:none; }
+.profile-record a:hover { text-decoration:underline; }
+.profile-record strong { font-size:1rem; color:var(--ink); }
