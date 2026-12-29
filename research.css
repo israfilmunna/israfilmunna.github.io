@@ -91,3 +91,14 @@
 .dark .hero-copy h1,.dark .hero-copy .role,.dark .hero-copy p,.dark .hero-copy small{text-shadow:0 0 10px #101b2e,0 0 3px #101b2e}
 @media(max-width:850px){.hero{grid-template-columns:minmax(180px,215px) minmax(0,1fr)}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;grid-template-areas:"profile" "copy";gap:28px}.hero-profile{justify-self:center}.hero canvas{width:110%;height:55%;right:-5%;top:auto;bottom:0;opacity:.25;mask-image:none}}
+
+/* Exact branded icons from the GitHub profile, with icon-and-label layout. */
+.profile-links .profile-icon{display:inline-block;width:24px;height:24px;object-fit:contain;aspect-ratio:1;background:transparent;mix-blend-mode:normal;border-radius:0;vertical-align:middle;flex:none}
+.hero-profile .profile-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;margin:15px 0 0;align-items:center}
+.hero-profile .profile-links a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 1px;border-radius:6px;text-align:center;font-size:11.5px;line-height:1.25;white-space:normal;text-decoration:none;min-height:54px}
+.hero-profile .profile-links a:hover{background:#e6edfc;text-decoration:underline}
+.dark .profile-links .mono-icon{filter:invert(1)}
+.dark .hero-profile .profile-links a:hover{background:#294b85}
+#dialog-body .profile-links a{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:850px) and (min-width:701px){.hero-profile .profile-links a{font-size:10.5px}}
+@media(max-width:700px){.hero-profile .profile-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}.hero-profile .profile-links a{font-size:12px}}
