@@ -67,3 +67,8 @@
 .dark .hero-profile img{mix-blend-mode:normal;border-radius:14px}
 @media(max-width:850px){.hero-profile{padding:0}}
 @media(max-width:700px){.hero canvas{mask-image:linear-gradient(180deg,#000 0%,transparent 48%);opacity:.35}.hero-profile{padding:0}}
+
+/* Blend at the profile stacking context so white pixels blend with the page, not an isolated transparent layer. */
+.hero-profile{mix-blend-mode:multiply}
+.hero-profile img{mix-blend-mode:normal}
+.dark .hero-profile{mix-blend-mode:normal}
