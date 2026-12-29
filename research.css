@@ -43,3 +43,17 @@
 @media(max-width:850px){.about-intro{gap:24px;grid-template-columns:minmax(0,1fr) 170px}}
 @media(max-width:700px){main,header,footer{width:86%}.hero h1{font-size:12.6vw}.hero canvas{margin-top:10px}.research-items,.cv-grid,.about-intro{grid-template-columns:1fr}.about-portrait{max-width:220px}.paper h3{font-size:22px}.paper .year{padding-top:0}.filters{flex-wrap:wrap}.filters input{width:100%;flex:1 1 100%}.filters select{flex:1}.record-links{gap:9px}.extra-records article{margin:18px 0}}
 @media(max-width:360px){nav{gap:11px;font-size:12px}.pill{font-size:12px;padding:11px 10px}.hero .actions{gap:8px}}
+
+/* Make the portrait and academic profile links visible in the homepage hero. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,260px);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(54px,6.4vw,94px)}
+.hero-copy{min-width:0;z-index:1}
+.hero .hero-copy p{max-width:475px}
+.hero canvas{opacity:.55;width:57%;height:100%;right:-4%;top:0}
+.hero-profile{position:relative;z-index:1;width:100%;justify-self:end;padding:12px;border-radius:15px;background:rgba(250,250,247,.93);box-shadow:0 8px 30px #14253e12}
+.hero-profile img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}
+.hero-profile .profile-links{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:15px 0 0}
+.hero-profile .profile-links a{font-size:14px;white-space:nowrap}
+.about-intro{display:block}
+.dark .hero-profile{background:rgba(16,27,46,.93);box-shadow:0 8px 30px #0003}
+@media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr) minmax(180px,215px);gap:22px}.hero-profile{max-width:100%;padding:10px}.hero-profile .profile-links{grid-template-columns:1fr;gap:6px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:28px;padding:48px 0 35px}.hero .hero-copy p{max-width:100%}.hero canvas{position:absolute;width:110%;height:58%;right:-5%;top:auto;bottom:0;opacity:.42}.hero-profile{justify-self:center;max-width:245px;width:100%}.hero-profile .profile-links{grid-template-columns:1fr 1fr;gap:9px 10px}.hero-profile .profile-links a{font-size:14px}}
